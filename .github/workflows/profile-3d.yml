@@ -11,6 +11,7 @@ on:
     paths:
       - ".github/workflows/profile-3d.yml"
       - ".github/profile-3d-settings.json"
+      - ".github/scripts/clean_3d_svg.py"
 
 permissions:
   contents: write
@@ -26,12 +27,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: ".github/profile-3d-settings.json"
+      - name: Strip stats overlays (pure 3D monochrome skyline)
+        run: python3 .github/scripts/clean_3d_svg.py profile-3d-contrib/profile-mono-dark.svg profile-3d-contrib/profile-mono-light.svg
       - name: Commit & Push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile-3d-contrib/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update monochrome 3D contribution tower"
+            git commit -m "chore: update pure monochrome 3D contribution tower"
             git push
           fi
