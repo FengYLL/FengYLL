@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Strip radar chart, language donut, and numeric counters from github-profile-3d-contrib SVGs,
-leaving only the pure isometric 3D contribution tower inside a matching minimalist monochrome frame.
+"""Keep the pure isometric 3D contribution tower and a number-free radar chart
+(removing radar scale ticks 1/10/100/1K/10K, hover numeric <title> tags,
+language donut, and numeric footer counters) inside a minimalist monochrome frame.
 """
 
 from __future__ import annotations
@@ -28,6 +29,26 @@ def _is_tower_group(elem: ET.Element) -> bool:
     return has_tower_rect and not has_text
 
 
+def _is_radar_group(elem: ET.Element) -> bool:
+    if elem.tag != _tag("g"):
+        return False
+    return any(
+        child.tag == _tag("polygon") and child.attrib.get("class") == "radar"
+        for child in elem.iter()
+    )
+
+
+def _strip_radar_numbers(radar_group: ET.Element) -> None:
+    for child in list(radar_group):
+        if child.tag == _tag("text"):
+            radar_group.remove(child)
+
+    for parent in radar_group.iter():
+        for child in list(parent):
+            if child.tag == _tag("title"):
+                parent.remove(child)
+
+
 def clean_svg(path: Path, dark: bool = True) -> None:
     tree = ET.parse(path)
     root = tree.getroot()
@@ -35,16 +56,20 @@ def clean_svg(path: Path, dark: bool = True) -> None:
     width = int(float(root.attrib.get("width", "1280")))
     height = int(float(root.attrib.get("height", "850")))
 
-    # Remove all top-level <g> elements except the pure isometric 3D tower group
     for child in list(root):
-        if child.tag == _tag("g") and not _is_tower_group(child):
-            root.remove(child)
+        if child.tag != _tag("g"):
+            continue
+        if _is_tower_group(child):
+            continue
+        if _is_radar_group(child):
+            _strip_radar_numbers(child)
+            continue
+        root.remove(child)
 
     border_color = "#242830" if dark else "#d4d4d8"
     grid_color = "#181b21" if dark else "#ececf0"
     tick_color = "#3f444e" if dark else "#a1a1aa"
 
-    # Add subtle architectural grid pattern matching assets/hero-mono.svg
     defs = ET.Element(_tag("defs"))
     pat = ET.SubElement(
         defs,
@@ -58,7 +83,6 @@ def clean_svg(path: Path, dark: bool = True) -> None:
     )
     root.insert(0, defs)
 
-    # Style background rect with matching subtle rounded border and insert grid overlay behind tower
     bg_index = None
     for idx, child in enumerate(list(root)):
         if child.tag == _tag("rect") and child.attrib.get("class") == "fill-bg":
@@ -87,7 +111,6 @@ def clean_svg(path: Path, dark: bool = True) -> None:
         )
         root.insert(bg_index + 1, grid_rect)
 
-    # Add subtle architectural corner ticks matching assets/hero-mono.svg
     m = 22
     t = 16
     ticks = ET.Element(_tag("g"), {"fill": "none", "stroke": tick_color, "stroke-width": "1.3"})

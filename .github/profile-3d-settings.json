@@ -1,7 +1,7 @@
 [
   {
     "type": "normal",
-    "fileName": "profile-skyline-dark.svg",
+    "fileName": "profile-3d-dark.svg",
     "backgroundColor": "#0d1117",
     "foregroundColor": "#e4e4e7",
     "strongColor": "#fafafa",
@@ -18,7 +18,7 @@
   },
   {
     "type": "normal",
-    "fileName": "profile-skyline-light.svg",
+    "fileName": "profile-3d-light.svg",
     "backgroundColor": "#fafafa",
     "foregroundColor": "#18181b",
     "strongColor": "#09090b",

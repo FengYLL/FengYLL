@@ -1,19 +1,11 @@
-<div align="center">
+## FengYL
 
-<img src="./assets/hero-mono.svg" alt="FengYL — Android · Python · Automation" width="100%" />
+<sub><code>ANDROID</code> &nbsp;·&nbsp; <code>PYTHON</code> &nbsp;·&nbsp; <code>AUTOMATION</code></sub>
 
-<br />
+Building quiet, verifiable tools across Android, Python & AI workflows.
 
-<samp>
-  <a href="https://github.com/FengYLL/AutoProxyCheck">01 AutoProxyCheck</a> &nbsp;·&nbsp;
-  <a href="https://github.com/FengYLL/SS_tools">02 SS_tools</a> &nbsp;·&nbsp;
-  <a href="https://github.com/FengYLL/ReEta">03 ReEta</a> &nbsp;·&nbsp;
-  <a href="https://github.com/FengYLL?tab=repositories">all repositories</a>
-</samp>
+<sub>Kotlin / Jetpack Compose &nbsp;·&nbsp; Python &nbsp;·&nbsp; ComfyUI &nbsp;·&nbsp; Docker &nbsp;·&nbsp; Cloudflare &nbsp;·&nbsp; GitHub Actions</sub>
 
 <br />
-<br />
 
-<img src="./profile-3d-contrib/profile-skyline-dark.svg" alt="FengYL Pure Monochrome 3D Contribution Skyline" width="100%" />
-
-</div>
+<img src="./profile-3d-contrib/profile-3d-dark.svg" alt="FengYL Monochrome 3D Contribution Skyline" width="100%" />
