@@ -31,15 +31,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: ".github/profile-3d-settings.json"
-      - name: Strip numeric values while keeping monochrome radar & 3D skyline
-        run: python3 .github/scripts/clean_3d_svg.py profile-3d-contrib/profile-3d-dark.svg profile-3d-contrib/profile-3d-light.svg
+      - name: Strip numeric values & render monochrome stack donut
+        run: python3 .github/scripts/clean_3d_svg.py profile-3d-contrib/profile-dark.svg profile-3d-contrib/profile-light.svg
       - name: Commit & Push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile-3d-contrib/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update monochrome 3D skyline and radar"
+            git commit -m "chore: update monochrome 3D profile with stack donut"
             git pull --rebase origin main
             git push
           fi

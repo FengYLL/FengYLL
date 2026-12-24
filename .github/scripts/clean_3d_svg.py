@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keep the pure isometric 3D contribution tower and a number-free radar chart
 (removing radar scale ticks 1/10/100/1K/10K, hover numeric <title> tags,
-language donut, and numeric footer counters) inside a minimalist monochrome frame.
+empty language donut, and numeric footer counters), and render a matching
+monochrome tech stack donut in the bottom-left corner.
 """
 
 from __future__ import annotations
@@ -47,6 +48,39 @@ def _strip_radar_numbers(radar_group: ET.Element) -> None:
         for child in list(parent):
             if child.tag == _tag("title"):
                 parent.remove(child)
+
+
+def _build_stack_donut(dark: bool) -> ET.Element:
+    if dark:
+        base_c = "#1f2228"
+        segs = ["#e4e7ec", "#8b949e", "#52525b", "#30363d"]
+        txts = ["#e4e4e7", "#c9d1d9", "#a1a1aa", "#71717a"]
+        center_c = "#71717a"
+    else:
+        base_c = "#e4e4e7"
+        segs = ["#18181b", "#52525b", "#71717a", "#a1a1aa"]
+        txts = ["#18181b", "#3f3f46", "#52525b", "#71717a"]
+        center_c = "#71717a"
+
+    snippet = f"""
+<g xmlns="{SVG_NS}" id="monochrome-stack-donut">
+  <g transform="translate(166, 668)">
+    <circle r="78" fill="none" stroke="{base_c}" stroke-width="26"/>
+    <circle r="78" fill="none" stroke="{segs[0]}" stroke-width="26" stroke-dasharray="196 296" transform="rotate(-90)"/>
+    <circle r="78" fill="none" stroke="{segs[1]}" stroke-width="26" stroke-dasharray="142 350" stroke-dashoffset="-199" transform="rotate(-90)"/>
+    <circle r="78" fill="none" stroke="{segs[2]}" stroke-width="26" stroke-dasharray="84 408" stroke-dashoffset="-344" transform="rotate(-90)"/>
+    <circle r="78" fill="none" stroke="{segs[3]}" stroke-width="26" stroke-dasharray="56 436" stroke-dashoffset="-431" transform="rotate(-90)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="{center_c}">STACK</text>
+  </g>
+  <g transform="translate(284, 610)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <rect x="0" y="0" width="14" height="14" rx="2.5" fill="{segs[0]}"/><text x="26" y="13" fill="{txts[0]}">Python</text>
+    <rect x="0" y="34" width="14" height="14" rx="2.5" fill="{segs[1]}"/><text x="26" y="47" fill="{txts[1]}">Kotlin</text>
+    <rect x="0" y="68" width="14" height="14" rx="2.5" fill="{segs[2]}"/><text x="26" y="81" fill="{txts[2]}">Docker / CI</text>
+    <rect x="0" y="102" width="14" height="14" rx="2.5" fill="{segs[3]}"/><text x="26" y="115" fill="{txts[3]}">ComfyUI</text>
+  </g>
+</g>
+"""
+    return ET.fromstring(snippet.strip())
 
 
 def clean_svg(path: Path, dark: bool = True) -> None:
@@ -110,6 +144,8 @@ def clean_svg(path: Path, dark: bool = True) -> None:
             },
         )
         root.insert(bg_index + 1, grid_rect)
+
+    root.append(_build_stack_donut(dark=dark))
 
     m = 22
     t = 16

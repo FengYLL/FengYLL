@@ -6,4 +6,4 @@ Building quiet, verifiable tools across Android, Python & AI workflows.
 
 <br />
 
-<img src="./profile-3d-contrib/profile-3d-dark.svg" alt="FengYL Monochrome 3D Contribution Skyline" width="100%" />
+<img src="./profile-3d-contrib/profile-dark.svg" alt="FengYL Monochrome 3D Contribution Skyline" width="100%" />
