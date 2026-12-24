@@ -14,6 +14,6 @@
 <br />
 <br />
 
-<img src="./profile-3d-contrib/profile-mono-dark.svg?v=2" alt="FengYL Pure Monochrome 3D Contribution Tower" width="100%" />
+<img src="./profile-3d-contrib/profile-skyline-dark.svg" alt="FengYL Pure Monochrome 3D Contribution Skyline" width="100%" />
 
 </div>
