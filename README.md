@@ -1,10 +1,8 @@
 ## FengYL
 
-<sub><code>ANDROID</code> &nbsp;·&nbsp; <code>PYTHON</code> &nbsp;·&nbsp; <code>AUTOMATION</code></sub>
-
 Building quiet, verifiable tools across Android, Python & AI workflows.
 
-<sub>Kotlin / Jetpack Compose &nbsp;·&nbsp; Python &nbsp;·&nbsp; ComfyUI &nbsp;·&nbsp; Docker &nbsp;·&nbsp; Cloudflare &nbsp;·&nbsp; GitHub Actions</sub>
+<sub><code>Kotlin</code> &nbsp;<code>Jetpack Compose</code> &nbsp;<code>Python</code> &nbsp;<code>ComfyUI</code> &nbsp;<code>Docker</code> &nbsp;<code>Cloudflare</code> &nbsp;<code>GitHub Actions</code></sub>
 
 <br />
 
